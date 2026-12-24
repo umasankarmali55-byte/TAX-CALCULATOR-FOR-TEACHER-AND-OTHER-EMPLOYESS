@@ -1,0 +1,1040 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: env(safe-area-inset-top, 0px);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at 8% 0%, rgba(99, 102, 241, 0.08), transparent 36%),
+      radial-gradient(circle at 92% 4%, rgba(20, 184, 166, 0.09), transparent 34%),
+      linear-gradient(180deg, #f3f6fc 0%, #eef2f9 100%);
+    background-attachment: fixed;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  html.dark body {
+    background:
+      radial-gradient(circle at 10% 0%, rgba(79, 70, 229, 0.16), transparent 38%),
+      radial-gradient(circle at 90% 6%, rgba(13, 148, 136, 0.14), transparent 36%),
+      linear-gradient(180deg, #070d1b 0%, #0b1224 100%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+}
+
+/* Input Tab: bold all text and switch numbers to bold Space Grotesk */
+.input-tab-root,
+.input-tab-root p,
+.input-tab-root span,
+.input-tab-root label,
+.input-tab-root div,
+.input-tab-root th,
+.input-tab-root td,
+.input-tab-root button,
+.input-tab-root input,
+.input-tab-root select,
+.input-tab-root option,
+.input-tab-root textarea,
+.input-tab-root h2,
+.input-tab-root h3 {
+  font-weight: 700;
+}
+
+.input-tab-root .font-extrabold {
+  font-weight: 800;
+}
+
+.input-tab-root .font-mono,
+.input-tab-root .tabular-nums,
+.input-tab-root input[type="number"] {
+  font-family: "Space Grotesk", "Plus Jakarta Sans", system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+}
+
+.input-tab-root input::placeholder {
+  font-weight: 600;
+}
+
+/* Official printable sheet styles — Modern colorful executive format */
+.paper {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 28px;
+  max-width: 920px;
+  margin: 0 auto;
+  font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+}
+
+.paper h2 {
+  text-align: center;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 55%, #0f766e 100%);
+  text-decoration: none;
+  margin: 0 0 14px;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper h4 {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  margin: 14px 0 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e3a8a;
+  text-decoration: none;
+  letter-spacing: 0.3px;
+  border-bottom: 1.5px solid #dbeafe;
+  padding-bottom: 3px;
+  text-transform: uppercase;
+}
+
+table.dp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  border: 1px solid #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+table.dp th,
+table.dp td {
+  border: 1px solid #cbd5e1;
+  padding: 6px 5px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: 600;
+  color: #0f172a;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+table.dp tbody tr:nth-child(even) {
+  background: #f0f6ff;
+}
+
+table.dp th {
+  font-weight: 700;
+  background: linear-gradient(180deg, #1e3a8a 0%, #1d4ed8 100%);
+  color: #ffffff;
+  border-color: #1e40af;
+}
+
+table.dp td:first-child {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+table.dp tr.t td {
+  font-weight: 800;
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+
+.paper-ln {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 5px 0;
+  font: 600 12.5px "DM Sans", Arial, sans-serif;
+  color: #1e293b;
+}
+
+.paper-ln .l {
+  white-space: nowrap;
+}
+
+.paper-ln .d {
+  flex: 1;
+  border-bottom: 1px dotted #94a3b8;
+  min-width: 20px;
+}
+
+.paper-ln .v {
+  min-width: 98px;
+  text-align: right;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.paper.cal {
+  max-width: 800px;
+  padding: 24px 26px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+}
+
+.paper.cal h3 {
+  font: 700 13.5px "Plus Jakarta Sans", Arial, sans-serif;
+  text-align: center;
+  margin: 0 0 18px;
+  border-bottom: 0;
+  padding: 16px 18px;
+  line-height: 1.35;
+  color: #ffffff;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1e3a8a 0%, #4338ca 52%, #0f766e 100%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hd1 {
+  font: 800 22px "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 1.2px;
+  color: #ffffff;
+}
+
+.hd2 {
+  font: 600 14px "DM Sans", Arial, sans-serif;
+  margin-top: 4px;
+  color: #e0e7ff;
+}
+
+.hs {
+  display: flex;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  margin-top: 12px;
+  text-align: center;
+  overflow: hidden;
+}
+
+.hc {
+  flex: 1;
+  padding: 6px 6px;
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.hc:first-child {
+  border-left: 0;
+}
+
+.hc small {
+  display: block;
+  font: 600 9.5px "DM Sans", Arial, sans-serif;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #c7d2fe;
+}
+
+.hc b {
+  font: 700 14px "IBM Plex Mono", monospace;
+  color: #ffffff;
+}
+
+.hb {
+  margin-top: 10px;
+  border-radius: 6px;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+  color: #fef3c7;
+  padding: 5px 8px;
+  letter-spacing: 1.2px;
+  font: 700 12px "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+.paper.cal h4 {
+  text-align: left;
+  text-transform: uppercase;
+  text-decoration: none;
+  font: 700 13px "Plus Jakarta Sans", system-ui, sans-serif;
+  letter-spacing: 0.4px;
+  color: #1e3a8a;
+  background: #eff6ff;
+  border-radius: 6px;
+  border-bottom: 1.5px solid #bfdbfe;
+  padding: 6px 10px;
+  margin: 16px 0 8px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper.cal h4.sub-heading {
+  font-size: 13px;
+  color: #0f766e;
+  background: #f0fdfa;
+  border-bottom-color: #99f6e4;
+  margin: 16px 0 8px;
+}
+
+.xr {
+  display: grid;
+  grid-template-columns: 1fr 38px 190px;
+  align-items: center;
+  min-height: 32px;
+  font: 600 13px "DM Sans", system-ui, sans-serif;
+  padding: 4px 6px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.xr.sm {
+  font-size: 12.5px;
+}
+
+.xr .xn {
+  text-align: right;
+  padding-right: 4px;
+  font-size: 12px;
+  color: #be123c;
+  font-weight: 700;
+}
+
+.xr .xu {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  border-bottom: 0;
+  padding: 0 2px;
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+.xr .xc-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  color: #475569;
+}
+
+.xr .xc-val {
+  white-space: nowrap;
+  text-align: right;
+  font-weight: 700;
+}
+
+.xr.nu .xu {
+  border-bottom: 0;
+}
+
+.xr.xr-refund {
+  margin-top: 4px;
+  background: #ecfdf5;
+  border-top: 1.5px solid #10b981;
+  border-bottom: 2px solid #059669;
+  color: #065f46;
+  border-radius: 4px;
+}
+
+.xr.xr-refund .xc-prefix,
+.xr.xr-refund .xc-val {
+  color: #065f46;
+  font-weight: 800;
+}
+
+.xd {
+  font: 700 12.5px "Plus Jakarta Sans", system-ui, sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin: 10px 0 2px;
+  padding: 4px 6px;
+  color: #4338ca;
+  background: #eef2ff;
+  border-radius: 4px;
+}
+
+.paper.cal .checked-label {
+  color: #0f766e !important;
+  letter-spacing: 2px;
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.cn {
+  display: none;
+}
+
+/* =========================================================
+   Classic Excel format (matches official Excel sheets)
+   ========================================================= */
+.classic-mode .paper {
+  border: 1px solid #000 !important;
+  box-shadow: none;
+  border-radius: 0;
+  max-width: 196mm !important;
+  width: 100%;
+  margin: 0 auto !important;
+  padding: 18px 20px !important;
+  font-family: Cambria, "Times New Roman", serif;
+  color: #000;
+  background: #fff;
+  display: block !important;
+}
+
+.classic-mode .paper,
+.classic-mode .paper * {
+  font-weight: 700;
+}
+
+/* Sheet 2 & 4 Classic Header */
+.classic-mode .paper h2 {
+  border: 0;
+  border-bottom: 3px double #000;
+  border-radius: 0;
+  background: none !important;
+  color: #000 !important;
+  font: 700 16px Cambria, "Times New Roman", serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin: 0 0 8px;
+  padding: 0 0 4px;
+  text-align: center;
+  text-transform: none;
+}
+
+.classic-mode .paper h4 {
+  font: 700 13.5px Cambria, "Times New Roman", serif;
+  color: #000 !important;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
+  letter-spacing: 0;
+  text-transform: none;
+  margin: 6px 0 4px;
+  padding: 0;
+  text-decoration: none;
+}
+
+.classic-mode .dpx-block h4 {
+  font: 700 13px Cambria, "Times New Roman", serif;
+  color: #000 !important;
+  background: none !important;
+  text-decoration: underline;
+  margin: 0;
+  padding: 4px 2px 2px;
+  border-bottom: 1px solid #000;
+}
+
+.classic-mode .dpx-block h4.classic-nps-head {
+  padding-top: 6px;
+}
+
+.classic-mode .sheet-meta {
+  display: none;
+}
+
+.classic-mode .cn {
+  display: table-row;
+}
+
+/* Sheet 2 & 4 Classic Table */
+.classic-mode table.dp {
+  border: 0;
+  border-top: 3px double #000;
+  border-bottom: 3px double #000;
+  font: 700 12px Cambria, "Times New Roman", serif;
+  table-layout: fixed;
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.classic-mode table.dp thead tr:first-child th {
+  border: 1px solid #000;
+  border-top: 0;
+  padding: 4px 2px;
+  font-size: 11.5px;
+  color: #000 !important;
+  background: none !important;
+}
+
+.classic-mode table.dp thead tr.cn th {
+  border: 0;
+  border-left: 1px dashed #000;
+  border-right: 1px dashed #000;
+  border-bottom: 1px solid #000;
+  padding: 3px 2px;
+  font-size: 11px;
+  background: none !important;
+}
+
+.classic-mode table.dp thead tr.cn th:first-child,
+.classic-mode table.dp thead tr:first-child th:first-child {
+  border-left: 1.5px solid #000;
+}
+
+.classic-mode table.dp thead tr.cn th:last-child,
+.classic-mode table.dp thead tr:first-child th:last-child {
+  border-right: 1.5px solid #000;
+}
+
+.classic-mode table.dp tbody td {
+  border: 1px dashed #000;
+  padding: 3px 2px;
+  font-size: 12px;
+  background: none !important;
+  text-align: center;
+}
+
+.classic-mode table.dp tbody td:first-child {
+  border-left: 1.5px solid #000;
+  font-weight: 700;
+}
+
+.classic-mode table.dp tbody td:last-child {
+  border-right: 1.5px solid #000;
+}
+
+.classic-mode table.dp tbody tr.ar-classic td.ar-label {
+  font-size: 10.5px;
+  line-height: 1.15;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  padding: 3px 2px;
+}
+
+.classic-mode table.dp tbody tr.t td {
+  border-top: 3px double #000;
+  border-bottom: 0;
+  border-left: 1px solid #000;
+  border-right: 1px solid #000;
+  padding: 6px 2px;
+  font-size: 12px;
+  background: none !important;
+}
+
+.classic-mode table.dp tbody tr.t td:first-child {
+  border-left: 1.5px solid #000;
+  font-size: 0;
+}
+
+.classic-mode table.dp tbody tr.t td:last-child {
+  border-right: 1.5px solid #000;
+}
+
+/* Sheet 2 & 4 Classic bottom rows */
+.classic-dp-row {
+  display: grid;
+  grid-template-columns: 1fr 48px 230px;
+  align-items: center;
+  min-height: 22px;
+  border-bottom: 1px solid #000;
+  font: 700 12px Cambria, "Times New Roman", serif;
+  color: #000;
+  padding: 2px 2px;
+}
+
+.classic-dp-row.center-label .classic-dp-label {
+  text-align: center;
+}
+
+.classic-dp-neg {
+  text-align: center;
+  font-weight: 700;
+}
+
+.classic-dp-val {
+  text-align: left;
+  padding-left: 34px;
+  font-family: Cambria, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Sheet 3 & 5 Classic Tax Computation */
+.classic-mode .paper.cal {
+  padding: 18px 22px !important;
+}
+
+.classic-mode .paper.cal h3 {
+  font: 800 12.5px Arial, Helvetica, sans-serif;
+  text-align: center;
+  color: #000 !important;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 2px solid #000;
+  padding: 0 0 5px;
+  margin: 0 0 14px;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+.classic-mode .paper.cal h4 {
+  text-align: left;
+  padding: 0 0 0 22%;
+  color: #000 !important;
+  background: none !important;
+  border: 0;
+  border-radius: 0;
+  font: 700 15.5px Cambria, "Times New Roman", serif;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-transform: none;
+  letter-spacing: 0;
+  margin: 14px 0 8px;
+}
+
+.classic-mode .paper.cal h4.sub-heading {
+  font-size: 14.5px;
+  padding-left: 6%;
+  margin: 12px 0 8px;
+}
+
+.classic-mode .xr {
+  display: grid;
+  grid-template-columns: 1fr 30px 185px;
+  min-height: 36px;
+  font: 700 13px Cambria, "Times New Roman", serif;
+  align-items: end;
+  padding: 2px 0 0;
+  border-bottom: 0;
+  color: #000 !important;
+}
+
+.classic-mode .xr.sm {
+  font-size: 12.5px;
+}
+
+.classic-mode .xr .xn {
+  text-align: right;
+  padding-right: 4px;
+  font-size: 13px;
+  color: #000 !important;
+}
+
+.classic-mode .xr .xu {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  border-bottom: 2px solid #000;
+  padding: 0 6px 2px 4px;
+  font-family: Cambria, "Times New Roman", serif;
+  color: #000 !important;
+}
+
+.classic-mode .xr.nu .xu {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.classic-mode .xr .xc-prefix {
+  gap: 16px;
+  color: #000 !important;
+}
+
+.classic-mode .xr .xc-val {
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  color: #000 !important;
+}
+
+.classic-mode .xr.xr-refund {
+  margin-top: 0;
+  background: transparent;
+  border-top: 0;
+  border-bottom: 0;
+  border-radius: 0;
+  color: #000 !important;
+}
+
+.classic-mode .xr.xr-refund .xu {
+  border-bottom: 3px double #000;
+}
+
+.classic-mode .xr.xr-refund .xc-prefix,
+.classic-mode .xr.xr-refund .xc-val {
+  color: #000 !important;
+}
+
+.classic-mode .xd {
+  font: 700 13.5px Cambria, "Times New Roman", serif;
+  text-decoration: underline;
+  text-transform: none;
+  color: #000 !important;
+  background: none !important;
+  padding: 0;
+  margin: 10px 0 2px;
+}
+
+.classic-mode .paper.cal .checked-label {
+  font-size: 15px;
+  margin-top: 28px;
+  color: #000 !important;
+  font-family: Cambria, "Times New Roman", serif;
+  letter-spacing: 0;
+}
+
+/* Monochrome / Black & White mode for Modern sheets (on-screen & print) */
+.bw-print .paper,
+.bw-print .paper :not(.no-print):not(.no-print *) {
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+.bw-print .paper {
+  background: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  filter: none !important;
+}
+
+.bw-print:not(.classic-mode) .paper h2 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 4px !important;
+  letter-spacing: 0.6px;
+}
+
+.bw-print:not(.classic-mode) .paper h4 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-bottom: 1.5px solid #000000 !important;
+}
+
+.bw-print:not(.classic-mode) table.dp {
+  border: 1.5px solid #000000 !important;
+}
+
+.bw-print:not(.classic-mode) table.dp th {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  font-weight: 800 !important;
+}
+
+.bw-print:not(.classic-mode) table.dp td {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #000000 !important;
+}
+
+.bw-print:not(.classic-mode) table.dp tbody tr:nth-child(even) {
+  background: #ffffff !important;
+}
+
+.bw-print:not(.classic-mode) table.dp tr.t td {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-top: 2.5px double #000000 !important;
+  border-bottom: 2px solid #000000 !important;
+  font-weight: 800 !important;
+}
+
+.bw-print:not(.classic-mode) .paper-ln {
+  color: #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .paper-ln .d {
+  border-bottom-color: #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .paper.cal h3 {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 2px solid #000000 !important;
+  border-radius: 6px !important;
+}
+
+.bw-print:not(.classic-mode) .hd1,
+.bw-print:not(.classic-mode) .hd2,
+.bw-print:not(.classic-mode) .hc small,
+.bw-print:not(.classic-mode) .hc b {
+  color: #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .hs {
+  background: #ffffff !important;
+  border: 1.5px solid #000000 !important;
+  border-radius: 4px !important;
+}
+
+.bw-print:not(.classic-mode) .hc {
+  border-left: 1px solid #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .hc:first-child {
+  border-left: 0 !important;
+}
+
+.bw-print:not(.classic-mode) .hb {
+  background: #ffffff !important;
+  border: 1.5px dashed #000000 !important;
+  color: #000000 !important;
+  border-radius: 4px !important;
+}
+
+.bw-print:not(.classic-mode) .paper.cal h4,
+.bw-print:not(.classic-mode) .paper.cal h4.sub-heading {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 0 !important;
+  border-left: 4px solid #000000 !important;
+  border-bottom: 1.5px solid #000000 !important;
+  border-radius: 0 !important;
+}
+
+.bw-print:not(.classic-mode) .xr {
+  color: #000000 !important;
+  border-bottom: 1px dotted #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .xr .xn,
+.bw-print:not(.classic-mode) .xr .xc-prefix,
+.bw-print:not(.classic-mode) .xr .xc-val {
+  color: #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .xr.xr-refund {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-top: 1.5px solid #000000 !important;
+  border-bottom: 2.5px double #000000 !important;
+  border-radius: 0 !important;
+}
+
+.bw-print:not(.classic-mode) .xr.xr-refund .xc-prefix,
+.bw-print:not(.classic-mode) .xr.xr-refund .xc-val {
+  color: #000000 !important;
+}
+
+.bw-print:not(.classic-mode) .xd {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-bottom: 1px solid #000000 !important;
+  border-radius: 0 !important;
+}
+
+.bw-print:not(.classic-mode) .paper.cal .checked-label {
+  color: #000000 !important;
+}
+
+.bw-print.classic-mode .paper h2,
+.bw-print.classic-mode .paper.cal h3,
+.bw-print.classic-mode .paper.cal h4,
+.bw-print.classic-mode .paper.cal h4.sub-heading,
+.bw-print.classic-mode .xd,
+.bw-print.classic-mode .hs,
+.bw-print.classic-mode .hb,
+.bw-print.classic-mode table.dp th,
+.bw-print.classic-mode table.dp tr.t td,
+.bw-print.classic-mode table.dp tbody tr:nth-child(even) {
+  background: #ffffff !important;
+  border-color: #000000 !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-sheet {
+    display: block !important;
+    padding: 6mm;
+    width: 210mm;
+    height: 296mm;
+    overflow: hidden;
+    box-sizing: border-box;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-sheet.page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+
+  .print-sheet .paper {
+    border: 2px solid #000;
+    padding: 4mm;
+    box-sizing: border-box;
+    max-width: none !important;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .print-sheet .paper,
+  .print-sheet .paper * {
+    font-weight: 700;
+  }
+
+  .print-sheet table.dp {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .print-sheet table.dp th,
+  .print-sheet table.dp td {
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    padding: 5px 2px;
+  }
+
+  .print-sheet table.dp th:nth-child(1) { width: 10%; }
+  .print-sheet table.dp th:nth-child(2) { width: 10%; }
+  .print-sheet table.dp th:nth-child(3) { width: 5%; }
+  .print-sheet table.dp th:nth-child(4) { width: 10%; }
+  .print-sheet table.dp th:nth-child(5) { width: 8%; }
+  .print-sheet table.dp th:nth-child(6) { width: 5%; }
+  .print-sheet table.dp th:nth-child(7) { width: 11%; }
+  .print-sheet table.dp th:nth-child(8) { width: 10%; }
+  .print-sheet table.dp th:nth-child(9) { width: 6%; }
+  .print-sheet table.dp th:nth-child(10) { width: 6%; }
+  .print-sheet table.dp th:nth-child(11) { width: 10%; }
+  .print-sheet table.dp th:nth-child(12) { width: 9%; }
+
+  .print-sheet .paper .paper-ln {
+    font-size: 10.5px;
+    margin: 1px 0;
+  }
+
+  .print-sheet .paper .dpx-block h4 {
+    font-size: 12px;
+    margin: 5px 0 2px;
+  }
+
+  .print-sheet .paper .dpx-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .print-sheet .paper.cal .cal-ip,
+  .print-sheet .paper.cal .cal-cp {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+
+  .print-sheet .paper.cal .cal-ip {
+    flex: 0.9;
+  }
+
+  .print-sheet .paper.cal .cal-cp {
+    flex: 1.4;
+  }
+
+  .print-sheet .xr {
+    min-height: 30px;
+    padding-top: 3px;
+  }
+
+  .print-sheet .paper.cal h4,
+  .print-sheet .paper.cal h4.sub-heading {
+    margin: 12px 0 8px;
+  }
+
+  .print-sheet .paper.cal h3 {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .print-sheet .paper.cal .checked-label {
+    margin-top: auto !important;
+    padding-top: 12px;
+    font-size: 16px;
+  }
+
+  /* Classic Excel print override */
+  .classic-mode .print-sheet .paper {
+    border: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+    margin: 0 !important;
+  }
+
+  .classic-mode .print-sheet .paper.cal {
+    padding: 0 !important;
+  }
+
+  .classic-mode .print-sheet .paper .dpx-block,
+  .classic-mode .print-sheet .paper.cal .cal-ip,
+  .classic-mode .print-sheet .paper.cal .cal-cp {
+    display: block;
+    flex: none;
+  }
+
+  .classic-mode .print-sheet table.dp th,
+  .classic-mode .print-sheet table.dp td {
+    padding: 3px 2px;
+    font-size: 11.5px;
+  }
+
+  .classic-mode .print-sheet table.dp th:nth-child(1) { width: 11%; }
+
+  .classic-mode .print-sheet .paper .dpx-block h4 {
+    font-size: 12.5px;
+    margin: 0;
+    padding: 5px 2px 2px;
+  }
+
+  .classic-mode .print-sheet .xr {
+    min-height: 36px;
+    padding-top: 2px;
+    font-size: 12.5px;
+  }
+
+  .classic-mode .print-sheet .xr.sm {
+    font-size: 12px;
+  }
+
+  .classic-mode .print-sheet .paper.cal .checked-label {
+    margin-top: 26px !important;
+    padding-top: 0;
+    font-size: 14px;
+  }
+}
+
+/* Remove number input spinners for cleaner financial data entry */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.35;
+}
+input[type="number"]:hover::-webkit-inner-spin-button,
+input[type="number"]:focus::-webkit-inner-spin-button {
+  opacity: 1;
+}
