@@ -41,6 +41,7 @@ import {
 } from './defaultDa';
 import { InputSheet } from './components/InputSheet';
 import { DetailParticularsSheet } from './components/DetailParticularsSheet';
+import { DeveloperFooter } from './components/DeveloperFooter';
 import { TaxComputationSheet } from './components/TaxComputationSheet';
 import { PrintSettingsModal } from './components/PrintSettingsModal';
 import { DefaultDaModal } from './components/DefaultDaModal';
@@ -962,6 +963,8 @@ export default function App() {
           />
         </section>
       </main>
+
+      <DeveloperFooter />
 
       <PrintSettingsModal
         open={settingsOpen}
