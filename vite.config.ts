@@ -19,6 +19,7 @@ export default defineConfig(() => {
           'pwa-512x512.png',
           'pwa-maskable-512x512.png',
           'assets/aistudio/NEW_PHOTO_73f71c53.jpg',
+          'assets/aistudio/Pay-Matrix-Odisha_8f8d4178.webp',
         ],
         manifest: {
           id: '/',

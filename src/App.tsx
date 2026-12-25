@@ -43,6 +43,7 @@ import { InputSheet } from './components/InputSheet';
 import { DetailParticularsSheet } from './components/DetailParticularsSheet';
 import { DeveloperFooter } from './components/DeveloperFooter';
 import { TaxComputationSheet } from './components/TaxComputationSheet';
+import { PayMatrixSheet } from './components/PayMatrixSheet';
 import { PrintSettingsModal } from './components/PrintSettingsModal';
 import { DefaultDaModal } from './components/DefaultDaModal';
 import { PWAInstallButton } from './components/PWAInstallButton';
@@ -87,6 +88,12 @@ const TABS: Array<{
     label: 'Next Tax',
     activeCls: 'bg-gradient-to-r from-amber-500 to-orange-600 text-white border-transparent shadow-sm shadow-amber-600/25',
     inactiveCls: 'bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70 hover:bg-amber-100 dark:hover:bg-amber-900/60',
+  },
+  {
+    id: 's6',
+    label: 'Pay Matrix',
+    activeCls: 'bg-gradient-to-r from-rose-600 to-pink-600 text-white border-transparent shadow-sm shadow-rose-600/25',
+    inactiveCls: 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800/70 hover:bg-rose-100 dark:hover:bg-rose-900/60',
   },
 ];
 
@@ -141,6 +148,7 @@ export default function App() {
     s3: null,
     s4: null,
     s5: null,
+    s6: null,
   });
 
   // Sync dark mode class on <html>
@@ -549,19 +557,19 @@ export default function App() {
       {/* Top Navigation Bar — Vibrant accent line + 3-Zone Contract */}
       <header className="no-print sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md shadow-xs">
         <div className="h-[3px] w-full bg-gradient-to-r from-indigo-600 via-blue-500 to-teal-500" />
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 sm:px-6 h-14">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 h-14">
           <button
             type="button"
             onClick={() => setActiveSheet('s1')}
-            className="inline-flex items-center gap-2.5 text-base font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white shadow-sm">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 via-blue-600 to-teal-500 text-white shadow-sm shrink-0">
               <Calculator className="h-4 w-4" />
             </span>
-            <span>TaxCalc India</span>
+            <span>INCOME TAX CALCULATOR</span>
           </button>
 
-          <nav aria-label="Sheets" className="hidden md:flex items-center gap-1.5 text-sm font-semibold">
+          <nav aria-label="Sheets" className="hidden lg:flex items-center gap-1.5 text-xs font-bold">
             {TABS.map((t) => {
               const active = activeSheet === t.id;
               return (
@@ -569,7 +577,7 @@ export default function App() {
                   key={t.id}
                   type="button"
                   onClick={() => setActiveSheet(t.id)}
-                  className={`px-3.5 py-1.5 rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                     active ? t.activeCls : t.inactiveCls
                   }`}
                 >
@@ -592,10 +600,10 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile single-row scrollable tab strip */}
+        {/* Mobile & tablet single-row scrollable tab strip */}
         <nav
           aria-label="Sheets mobile"
-          className="flex md:hidden items-center gap-1.5 overflow-x-auto px-3 pb-2.5 pt-1.5 border-t border-slate-100 dark:border-slate-800/80"
+          className="flex lg:hidden items-center gap-1.5 overflow-x-auto px-3 pb-2.5 pt-1.5 border-t border-slate-100 dark:border-slate-800/80"
         >
           {TABS.map((t) => {
             const active = activeSheet === t.id;
@@ -961,6 +969,17 @@ export default function App() {
             isNextYear
             nextYearLabel={nextComp.fyN}
           />
+        </section>
+
+        {/* Sheet 6: 7th Pay Matrix of Odisha Reference */}
+        <section
+          id="s6"
+          ref={(el) => {
+            sheetRefs.current.s6 = el;
+          }}
+          className={activeSheet === 's6' ? 'block no-print' : 'hidden no-print'}
+        >
+          <PayMatrixSheet currentBasic={profile.rows[11]?.b} />
         </section>
       </main>
 

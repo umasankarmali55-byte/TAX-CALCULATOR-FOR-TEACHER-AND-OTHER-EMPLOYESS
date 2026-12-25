@@ -17,7 +17,7 @@ export type TaxRegime = 'new' | 'old';
 export type PensionType = 'OPS (Old Pension Scheme - GPF)' | 'NPS (PRAN)';
 export type InsuranceLabel = 'GIS' | 'HBA';
 export type PrintDesign = 'modern' | 'classic';
-export type SheetId = 's1' | 's2' | 's3' | 's4' | 's5';
+export type SheetId = 's1' | 's2' | 's3' | 's4' | 's5' | 's6';
 
 export interface SalaryRow {
   b: number;   // Basic Salary
